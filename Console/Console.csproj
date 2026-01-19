@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PoDNS.NET\PoDNS.NET.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="DnsClient">
+      <HintPath>..\..\..\.nuget\packages\dnsclient\1.8.0\lib\net8.0\DnsClient.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
