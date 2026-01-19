@@ -5,6 +5,12 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <Authors>Geoffrey Westhoff</Authors>
+        <Version>0.1.0</Version>
+        <Description>A library for the Pronouns over DNS specification</Description>
+        <Copyright>© 2026 Geoffrey Westhoff</Copyright>
+        <PackageProjectUrl>https://github.com/GeoffreyWesthoff/PoDNS.NET</PackageProjectUrl>
+        <PackageLicenseUrl>https://github.com/GeoffreyWesthoff/PoDNS.NET/LICENSE</PackageLicenseUrl>
+        <RepositoryUrl>https://github.com/GeoffreyWesthoff/PoDNS.NET</RepositoryUrl>
     </PropertyGroup>
 
     <ItemGroup>

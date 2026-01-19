@@ -5,7 +5,7 @@ public class PronounResult (PronounSet? preferredSet, List<PronounSet>? allSets,
     public PronounSet? PreferredSet = preferredSet;
     public List<PronounSet>? AllSets = allSets;
 
-    private bool? AcceptsAny = acceptsAny;
+    public bool? AcceptsAny = acceptsAny;
     public bool? PrefersName = prefersName;
     
    public static PronounResult FromRecords(List<IRecord> records)
