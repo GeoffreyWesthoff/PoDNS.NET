@@ -12,7 +12,7 @@ public class PronounRecordParser
       {
          throw new Exception();
       }
-      string? comment = null;
+      var comment = "";
       var baseRecord = data;
       var commentIndex = data.IndexOf("#", StringComparison.Ordinal);
 
@@ -51,7 +51,7 @@ public class PronounRecordParser
       }
 
       List<PronounTag?> tags = [];
-      tags.AddRange((from part in parts select part.Trim() into tagString where !string.IsNullOrEmpty(tagString) select ParseTag(tagString)).OfType<PronounTag?>());
+      tags.AddRange((from part in parts[1..] select part.Trim() into tagString where !string.IsNullOrEmpty(tagString) select ParseTag(tagString)).OfType<PronounTag?>());
       
 
       var pronouns = pronounsPart.Split("/");
@@ -84,7 +84,8 @@ public class PronounRecordParser
       {
          "preferred" => PronounTag.Preferred,
          "plural" => PronounTag.Plural,
-         _ => null
+         "" => null,
+         _ => throw new PronounParseException("This tag is invalid!") 
       };
    }
 }

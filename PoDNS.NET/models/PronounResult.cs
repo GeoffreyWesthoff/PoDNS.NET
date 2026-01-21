@@ -8,7 +8,7 @@ public class PronounResult (PronounSet? preferredSet, List<PronounSet>? allSets,
     public bool? AcceptsAny = acceptsAny;
     public bool? PrefersName = prefersName;
     
-   public static PronounResult FromRecords(List<IRecord> records)
+   public static PronounResult? FromRecords(List<IRecord> records)
    {
        if (records.Count == 0)
        {
@@ -47,20 +47,13 @@ public class PronounResult (PronounSet? preferredSet, List<PronounSet>? allSets,
            return Wildcard(defaultSet, [defaultSet]);
        }
 
-       PronounSet preferred = SelectPreferred(pronounSets);
+       var preferred = SelectPreferred(pronounSets);
 
-       if (hasWildcard)
-       {
-           return Wildcard(preferred, pronounSets);
-       }
-       else
-       {
-           return Standard(preferred, pronounSets);
-       }
+       return hasWildcard ? Wildcard(preferred, pronounSets) : Standard(preferred, pronounSets);
    }
 
 
-   private static PronounSet SelectPreferred(List<PronounSet> pronounSets)
+   private static PronounSet? SelectPreferred(List<PronounSet> pronounSets)
    {
        switch (pronounSets.Count)
        {
@@ -81,12 +74,12 @@ public class PronounResult (PronounSet? preferredSet, List<PronounSet>? allSets,
        return new PronounResult(null, null, null, true);
    }
 
-   public static PronounResult Wildcard(PronounSet preferred, List<PronounSet> pronounSets)
+   public static PronounResult Wildcard(PronounSet? preferred, List<PronounSet> pronounSets)
    {
        return new PronounResult(preferred, pronounSets, true, false);
    }
 
-   public static PronounResult Standard(PronounSet preferred, List<PronounSet> allSets)
+   public static PronounResult Standard(PronounSet? preferred, List<PronounSet> allSets)
    {
        return new PronounResult(preferred, allSets, false, false);
    }

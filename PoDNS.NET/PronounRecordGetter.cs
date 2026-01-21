@@ -8,7 +8,7 @@ namespace PoDNS.NET;
 public class PronounResolver
 {
     private readonly LookupClient _lookupClient = new();
-    public async Task<PronounResult> GetPronounsFromRecord(string domain)
+    public async Task<PronounResult?> GetPronounsFromRecord(string domain)
     {
         ArrayList responses = [];
         List<IRecord> records = [];
